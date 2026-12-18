@@ -1,0 +1,209 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-16T19:30:00.000Z",
+  "__export_source": "chatgpt",
+  "resources": [
+    {
+      "_id": "wrk_fastapi_greeting",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "FastAPI Greeting API",
+      "description": "Requests for the FastAPI project: GET / and POST /greet, including validation tests.",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_fastapi_greeting",
+      "_type": "environment",
+      "parentId": "wrk_fastapi_greeting",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://127.0.0.1:8000"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_greeting",
+      "_type": "request_group",
+      "parentId": "wrk_fastapi_greeting",
+      "name": "Greeting endpoints",
+      "description": "Successful requests and validation-error examples.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_get_root",
+      "_type": "request",
+      "parentId": "fld_greeting",
+      "name": "GET / - Hello World",
+      "description": "Checks that the API is running.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_post_valid",
+      "_type": "request",
+      "parentId": "fld_greeting",
+      "name": "POST /greet - Valid request",
+      "description": "Expected: HTTP 200 with a greeting message.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/greet",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Alex\",\n  \"age\": 25\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_post_negative",
+      "_type": "request",
+      "parentId": "fld_greeting",
+      "name": "POST /greet - Negative age (422)",
+      "description": "Expected: HTTP 422 because age must be >= 0.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/greet",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Alex\",\n  \"age\": -5\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_post_missing_age",
+      "_type": "request",
+      "parentId": "fld_greeting",
+      "name": "POST /greet - Missing age (422)",
+      "description": "Expected: HTTP 422 because age is required.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/greet",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Alex\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_post_too_old",
+      "_type": "request",
+      "parentId": "fld_greeting",
+      "name": "POST /greet - Age over 120 (422)",
+      "description": "Expected: HTTP 422 because age must be <= 120.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/greet",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Alex\",\n  \"age\": 150\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_post_wrong_type",
+      "_type": "request",
+      "parentId": "fld_greeting",
+      "name": "POST /greet - Invalid age type (422)",
+      "description": "Expected: HTTP 422 because age must be an integer.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/greet",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Alex\",\n  \"age\": \"twenty-five\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    }
+  ]
+}
